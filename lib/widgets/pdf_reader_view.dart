@@ -8,6 +8,8 @@ import '../providers/auth_provider.dart';
 import '../providers/library_provider.dart';
 import '../services/api_service.dart';
 import '../services/progress_sync_service.dart';
+import '../services/scoped_prefs.dart';
+import '../services/screen_wake.dart';
 import '../services/volume_key_service.dart';
 import 'adaptive_modal.dart';
 import 'open_at_row.dart';
@@ -62,6 +64,9 @@ class _PdfReaderViewState extends State<PdfReaderView> with WidgetsBindingObserv
     _api = context.read<AuthProvider>().apiService;
     _lib = context.read<LibraryProvider>();
     _lib?.setReaderQuiet(true);
+    ScopedPrefs.getBool('ereader_keep_awake').then((v) {
+      if (mounted) ScreenWake.hold('reader', v ?? true);
+    });
     _loadInitialPage();
     _open();
     _volumeNav.attach();
@@ -86,6 +91,7 @@ class _PdfReaderViewState extends State<PdfReaderView> with WidgetsBindingObserv
 
   @override
   void dispose() {
+    ScreenWake.hold('reader', false);
     _lib?.setReaderQuiet(false);
     WidgetsBinding.instance.removeObserver(this);
     _volumeNav.detach();
