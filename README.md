@@ -1,201 +1,98 @@
-# Absorb
+# Absorb Dev: Community Build, Fixes & Branches
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/BarnabasApps)
+[![Latest Release](https://img.shields.io/github/v/release/TerribleTurtle/absorb?include_prereleases&style=for-the-badge&logo=github&label=Download%20APK)](https://github.com/TerribleTurtle/absorb/releases) [![Get it on Obtainium](https://img.shields.io/badge/Obtainium-Absorb_Dev-teal?style=for-the-badge)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/TerribleTurtle/absorb) [![Upstream Repo](https://img.shields.io/badge/Upstream-pounat%2Fabsorb-blue?style=for-the-badge&logo=github)](https://github.com/pounat/absorb)
 
-An audiobook and ebook app for [Audiobookshelf](https://www.audiobookshelf.org/) and [BookOrbit](https://bookorbit.app) servers. Listen, read, or do both at once with read along.
+**Absorb Dev** (`com.barnabas.absorb.dev`) is a signed Android companion build of [**Absorb**](https://github.com/pounat/absorb) that merges all `11` pending fixes and enhancements below into a daily-driver APK ([**Releases**](https://github.com/TerribleTurtle/absorb/releases) / [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/TerribleTurtle/absorb)). It uses a separate package name so it installs alongside the official app without touching your existing setup, and each branch is retired once it lands upstream.
 
-It runs on Android, iPhone and iPad, Windows, Wear OS, Android TV, in the car, and in a browser.
+### What You Get in Absorb Dev (At a Glance)
 
-> **A note on AI:** Absorb is developed by a human with AI assistance (mostly Claude Code) helping write, refactor, and review code. It's not "vibe coded" or auto-generated, every change is reviewed, tested, and shipped intentionally. That said, I'm all in on AI as a development tool. It massively speeds up the work and lets a solo developer ship features and fixes at a pace that wouldn't be possible otherwise. I'm sharing this openly so you know what's behind the app.
-
-## Screenshots
-
-<p align="center">
-  <img src="screenshots/absorbing.png" width="170" alt="Absorbing card">
-  &nbsp;
-  <img src="screenshots/home.png" width="170" alt="Home">
-  &nbsp;
-  <img src="screenshots/library.png" width="170" alt="Library">
-  &nbsp;
-  <img src="screenshots/details.png" width="170" alt="Book page">
-  &nbsp;
-  <img src="screenshots/stats.png" width="170" alt="Stats">
-</p>
-<p align="center">
-  <img src="screenshots/reader.png" width="170" alt="Ebook reader">
-  &nbsp;
-  <img src="screenshots/readalong.png" width="170" alt="Read along">
-  &nbsp;
-  <img src="screenshots/settings.png" width="170" alt="Settings">
-  &nbsp;
-  <img src="screenshots/appearance.png" width="170" alt="Appearance">
-</p>
-
-## Where it runs
-
-| | How to get it |
+| Feature / Fix | What's Improved in `Absorb Dev` |
 |---|---|
-| **Android** | [GitHub](../../releases), Obtainium, or [Google Play](https://play.google.com/store/apps/details?id=com.barnabas.absorb) internal testing. Android 7.0 and up. |
-| **iPhone and iPad** | [App Store](https://apps.apple.com/us/app/absorb-for-audiobookshelf/id6760673498) or [TestFlight](https://testflight.apple.com/join/GgUbDbve). iOS 16 and up. |
-| **Windows** | The `windows-setup.exe` on the [releases page](../../releases). |
-| **Wear OS** | The `absorbwear` APK on the [releases page](../../releases), or [Google Play](https://play.google.com/store/apps/details?id=com.barnabas.absorb) on the watch for internal testers. See [Wear OS](#wear-os). |
-| **Android TV and Google TV** | Pre-releases only for now, by APK or [Google Play](https://play.google.com/store/apps/details?id=com.barnabas.absorb) internal testing. See [Android TV](#android-tv). |
-| **Web** | Pre-releases only for now. See [Web](#web). |
-| **Car** | Android Auto and Apple CarPlay come with the phone app. |
+| **Android Auto & CarPlay Queue** | Full Absorbing queue on Continue + chapterless Now Playing Queue drawer ([#318](https://github.com/pounat/absorb/issues/318)) |
+| **Android Auto Series Order** | Sorts book series by book number instead of alphabetically ([#360](https://github.com/pounat/absorb/issues/360)) |
+| **Series Playback Speed** | Speed changes on one book carry over to the rest of the series ([#441](https://github.com/pounat/absorb/issues/441)) |
+| **Startup Sync & Paused Rewinds** | Catches up on launch and stops paused chapter rewinds from jumping back ([#344](https://github.com/pounat/absorb/issues/344)) |
+| **Offline Podcast Shows** | Groups downloaded episodes under their show and fills the offline Episodes tab ([#396](https://github.com/pounat/absorb/issues/396)) |
+| **Long-Book Chapters Sheet** | Opens right on your playing chapter even in books with 200+ chapters ([#336](https://github.com/pounat/absorb/issues/336), [#262](https://github.com/pounat/absorb/issues/262)) |
+| **Keep Screen Awake (All Readers)** | Keeps the screen on in PDF, comic, and MOBI/AZW3 readers, not just EPUB ([#384](https://github.com/pounat/absorb/issues/384)) |
+| **Background Battery Saver** | Stops idle background sensors and timers while playback is paused ([PR #439](https://github.com/pounat/absorb/pull/439)) |
+| **Live Sync After Token Refresh** | Refreshes expired login tokens before reconnecting live server sync ([#422](https://github.com/pounat/absorb/issues/422)) |
+| **CrowdSec & SSO-Only Login** | Stops expired-session retry storms that trip CrowdSec and hides password boxes on SSO-only servers ([#444](https://github.com/pounat/absorb/issues/444), [#456](https://github.com/pounat/absorb/issues/456)) |
+| **Tag & Genre Pill Navigation** | Tapping a tag or genre chip on a book page jumps straight to matching books |
 
-## Features
+### Quick Install & Settings Import ([Releases](https://github.com/TerribleTurtle/absorb/releases))
 
-A few of these are only in the pre-release builds so far.
+1. **Export from the main app:** Open **Settings -> Backup & Restore -> Back up** and pick **Yes, include accounts**.
+2. **Install & import:** Install `Absorb Dev` from [**Releases**](https://github.com/TerribleTurtle/absorb/releases) or [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/TerribleTurtle/absorb), then tap **Import** on the sign-in screen.
+3. **Sign out of the unused app:** Log out or Force Stop the app you aren't actively using so it doesn't wake up in the background and sync an older cached position.
+4. **Issues & feedback:** Check whether a bug also happens on the [official release](https://github.com/pounat/absorb/releases) before filing upstream, or open an issue / discussion [here on the fork](https://github.com/TerribleTurtle/absorb/issues).
 
-**Listening**
-- Card-based player: full-screen "Absorbing" cards instead of a traditional player screen
-- Downloads for offline listening
-- Sleep timer with a fill bar countdown, auto-sleep schedule and shake to reset
-- Playback speed per book and per library, auto-rewind after a pause, and an equalizer
-- Chapters with book and chapter progress bars, bookmarks and notes
-- Podcasts, with chapters and new episode notifications (Audiobookshelf only)
-- Auto-play the next book in a series or the next episode
-- Listening stats and a playback history timeline
+### How This Repo Is Organized
 
-**Reading**
-- Ebook reader for EPUB and PDF
-- Sentence mode, several page turn styles and tap zones you can edit
-- Highlights and a translate button
+- **`main` mirrors [`pounat/absorb:main`](https://github.com/pounat/absorb) 1:1.** Small `<100`-line bug fixes live on `fix/*` branches and enhancements live on `feat/*` branches.
+- **Small PR queue (at most 1 open PR at a time).** To keep reviews manageable, I keep at most 1 pull request open at a time and hold finished branches below until a slot opens - while merging all of them into `Absorb Dev` so listeners can use them today.
 
-**Read along**
-- EPUB 3 read-aloud books: the text lights up as the narration plays, streamed or downloaded
-- Or just listen to a read-aloud EPUB like an audiobook, on both servers
-- BookOrbit supports read-aloud EPUBs itself. Audiobookshelf does not, but they still work in Absorb with a few catches:
-  - Audiobookshelf sees an ebook, so the book shows up under Continue Reading instead of Continue Listening
-  - Its listening sessions have no audio length, but your listening time is still recorded
-- Regular audiobooks with an ebook can read along too, from a transcript made on your device
-- Jump between where you are listening and where you are reading
+### Standalone Branches & Cherry-Picking
 
-**Library**
-- Search, filters and sorting, with series, collections and playlists
-- Audible ratings and richer covers, descriptions and series info
-- Finds the books you are missing in a series, and ones that are not out yet
+Every pushed `fix/*` and `feat/*` branch starts cleanly from `upstream/main` (`v1.15.1+315`) with zero cross-branch dependencies. Feel free to inspect any diff below, cherry-pick an individual branch whenever it is useful, or reach out on GitHub or Discord if you ever want to chat about a change or have anything adjusted:
 
-**Servers and sign-in**
-- Audiobookshelf and BookOrbit, with more than one account or server at a time
-- OIDC/SSO, API keys and custom headers for reverse proxy setups
-- Progress and library changes sync live
-- Admin controls for both servers, like users and server settings, plus podcasts on Audiobookshelf and requests on BookOrbit
-- Sign-in links and QR codes an admin can share, so someone is signed in without typing anything
-- Automatic backup and restore of your settings across devices through your own WebDAV server, or a `.absorb` file you keep
-
-**Other devices**
-- Android Auto and Apple CarPlay, plus a big-button car mode for cars without either
-- Wear OS app: controls, chapters, bookmarks, sleep timer and downloads on the watch
-- Chromecast (Android)
-- Home screen widgets on Android and iOS, and Siri on iPhone
-- Media keys on Windows
-
-**Look**
-- Colors and card backgrounds made from the cover of what is playing
-- Material 3 Expressive on Android and Liquid Glass on iOS 26, each a switch in Settings if you like the standard look better
-- App icon colors
-
-## Install
-
-[![Get it on GitHub](https://img.shields.io/badge/Get_it_on-GitHub-blue?style=for-the-badge&logo=github)](../../releases)
-[![Get it on Obtainium](https://img.shields.io/badge/Get_it_on-Obtainium-teal?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJMMiAyMmgyMEwxMiAyeiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=)](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/pounat/absorb)
-[![Get it on Google Play](https://img.shields.io/badge/Google_Play-Internal_Testing-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.barnabas.absorb)
-[![Download on the App Store](https://img.shields.io/badge/App_Store-iOS-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/us/app/absorb-for-audiobookshelf/id6760673498)
-[![Join TestFlight](https://img.shields.io/badge/TestFlight-iOS-007AFF?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/GgUbDbve)
-
-**Pre-releases** come out often with new features and fixes. In Obtainium you can turn them on or off.
-
-**Full releases** are pre-releases that have settled. They match what goes to the App Store.
-
-- **Google Play**: internal testing only, matching pre-releases. Ask on [Discord](https://discord.gg/vkEg8w7RUd) or email absorb@barnabashq.com with the email on your Play account, then install from the [Play listing](https://play.google.com/store/apps/details?id=com.barnabas.absorb). The same goes for the watch and TV.
-- **App Store**: matches full releases. [TestFlight](https://testflight.apple.com/join/GgUbDbve) matches pre-releases, so it updates more often.
-- **Sideloading on iOS**: pre-releases include an `.ipa` if you use AltStore, Sideloadly and the like. TestFlight is easier for most people.
-- **Windows**: download the `windows-setup.exe` from a release and run it.
-- **Wear OS and Android TV**: see their sections below.
-
-## Android Auto
-
-Absorb supports Android Auto for browsing and listening from your car. If you are using the github version, you'll need to enable unknown sources in Android Auto:
-
-> 1. Open **Android Auto** settings on your phone
-> 2. Tap **Version** at the bottom repeatedly to enable Developer mode
-> 3. Tap the three-dot menu (top right) and select **Developer settings**
-> 4. Enable **Unknown sources**
->
-> This is required because Absorb from Github is not distributed through Google Play's production track.
-
-## Wear OS
-
-The watch app has its own repo: [AbsorbWear](https://github.com/pounat/AbsorbWear).
-
-Install the `absorbwear` APK from a [release](../../releases) on the watch, or get it from the Play Store on the watch if you are a [Google Play](https://play.google.com/store/apps/details?id=com.barnabas.absorb) internal tester.
-
-The GitHub watch app can update itself along with the phone. Turn on **Auto update** in the watch's settings, and run this once with adb connected to the watch to allow installs from Absorb:
-
-```
-adb shell appops set com.barnabas.absorb REQUEST_INSTALL_PACKAGES allow
+```sh
+git fetch https://github.com/TerribleTurtle/absorb.git <branch-name>
+git cherry-pick main..FETCH_HEAD
 ```
 
-## Android TV
+---
 
-Most Android TVs need the 32-bit build, so grab the `armeabi-v7a` APK from a [pre-release](../../releases). The universal APK works on every TV too, but it is a lot bigger.
+## Included in Absorb Dev (`11` Active in `Absorb Dev`, `2` Merged Upstream)
 
-Or skip the APK: once you are a Play internal tester, Absorb shows up in the Play Store on your TV.
+### 1. Open Upstream Pull Requests (`2`)
 
-## Web
+| Issue | Branch & Diff | Upstream PR | Summary |
+|---|---|---|---|
+| Battery / Lifecycle | [`fix/background-pause-lifecycle`](https://github.com/TerribleTurtle/absorb/tree/fix/background-pause-lifecycle) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/background-pause-lifecycle), `+76/-7`) | [**PR #439**](https://github.com/pounat/absorb/pull/439) | **Background battery drain while paused:** Stops four background tasks that kept running after playback paused with the screen off: the shake-to-snooze motion sensor, periodic home-widget refreshes, local-network server pings after a book finishes, and idle Chromecast speaker scanning. |
+| [#336](https://github.com/pounat/absorb/issues/336), [#262](https://github.com/pounat/absorb/issues/262) | [`fix/chapters-sheet-scroll-336`](https://github.com/TerribleTurtle/absorb/tree/fix/chapters-sheet-scroll-336) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/chapters-sheet-scroll-336), `+33/-23`) | [**PR #442**](https://github.com/pounat/absorb/pull/442) | **Chapters list opening far away from the current chapter in long books:** In books with hundreds of chapters or multi-line chapter titles, opening the Chapters sheet landed way above the playing chapter. Now measures the real height of each row so the list opens right on your current chapter. |
 
-Absorb also runs in a browser. It has to be served from the same address as your server, at `/absorb/`, so there is a small Docker image for that. It serves Absorb at `/absorb/` and passes everything else through to your Audiobookshelf or BookOrbit server.
+---
 
-```yaml
-services:
-  absorb-web:
-    image: ghcr.io/pounat/absorb-web:beta
-    restart: unless-stopped
-    environment:
-      SERVER_URL: http://192.168.1.50:13378
-    ports:
-      - "8080:80"
-```
+### 2. Staged Bug Fixes - `fix/*` (`7`)
 
-Set `SERVER_URL` to wherever the container can reach your server (its IP and port, or its container name if they share a Docker network). Then open the container's address instead of the server's: `http://your-host:8080/` is your server like always, and `http://your-host:8080/absorb/` is Absorb.
+Small, self-contained bug fixes (`<100` lines added) rebased on `upstream/main`, included in `Absorb Dev` now, and ready to cherry-pick or open as upstream PRs as review slots free up:
 
-Want Absorb at the bare address, with no `/absorb/`? Add `ABSORB_AT_ROOT: "true"` under `environment` and `http://your-host:8080/` is Absorb. That is handy for a port of its own or a subdomain like `absorb.example.com`. `/absorb/` keeps working too. Leave it off if your server's own web page should still show at that address.
+| Issue | Branch & Diff | Status | Summary |
+|---|---|---|---|
+| [#344](https://github.com/pounat/absorb/issues/344) | [`fix/startup-progress-sync-344`](https://github.com/TerribleTurtle/absorb/tree/fix/startup-progress-sync-344) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/startup-progress-sync-344), `+49/-3`) | Staged | **Multi-device progress sync and paused chapter rewinds snapping back:** Fixes progress not catching up on app launch after listening on another device, and stops rewinding to an earlier chapter while paused from jumping back to the old spot when playback resumes. |
+| [#384](https://github.com/pounat/absorb/issues/384) | [`fix/ebook-keep-screen-on-384`](https://github.com/TerribleTurtle/absorb/tree/fix/ebook-keep-screen-on-384) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/ebook-keep-screen-on-384), `+18/-1`) | Staged | **Screen timing out while reading PDFs, comics, or MOBI/AZW3 books:** The "Keep screen awake while reading" setting only worked in the standard EPUB reader. Now keeps the screen awake across the PDF, comic, and Foliate readers too. |
+| Discord `#beta-bug-reports` | [`fix/tag-genre-pill-navigation`](https://github.com/TerribleTurtle/absorb/tree/fix/tag-genre-pill-navigation) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/tag-genre-pill-navigation), `+11/-4`) | Staged | **Tapping a tag or genre pill on a book page not showing matching books:** Tapping a tag or genre chip from search results or inside a series/author sheet left the old search text or sheet open instead of switching to the filtered Books tab. |
+| [#360](https://github.com/pounat/absorb/issues/360) | [`fix/aa-series-sort-360`](https://github.com/TerribleTurtle/absorb/tree/fix/aa-series-sort-360) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/aa-series-sort-360), `+4/-4`) | Staged | **Android Auto sorting series alphabetically instead of by book number:** Series with prefixes like "Book 1" or "Vol. 2" (or more than 50 books) sorted by title in Android Auto. Now parses the book number properly and loads the full series in reading order. |
+| [#422](https://github.com/pounat/absorb/issues/422) | [`fix/auth-token-expiry-422`](https://github.com/TerribleTurtle/absorb/tree/fix/auth-token-expiry-422) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/auth-token-expiry-422), `+35/-10`) | Staged | **Live server sync dropping after the login token refreshes:** When the app woke up after its short-lived access token expired, the live connection reconnected with the old token and permanently dropped real-time sync until an app restart. Now refreshes the token before reconnecting. |
+| [#396](https://github.com/pounat/absorb/issues/396) | [`fix/offline-podcast-shows-396`](https://github.com/TerribleTurtle/absorb/tree/fix/offline-podcast-shows-396) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/offline-podcast-shows-396), `+94/-31`) | Staged | **Downloaded podcasts showing as empty in Offline mode:** In Offline mode, downloaded podcast episodes showed up as empty shows on the Shows tab, left the Episodes tab blank, and cluttered the Absorbing screen with unstarted downloads. Now groups downloaded episodes under their show, populates the offline Episodes tab, and keeps unstarted episodes off the Absorbing deck. |
+| [#444](https://github.com/pounat/absorb/issues/444), [#456](https://github.com/pounat/absorb/issues/456) | [`fix/auth-refresh-storm-444`](https://github.com/TerribleTurtle/absorb/tree/fix/auth-refresh-storm-444) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:fix/auth-refresh-storm-444), `+55/-9`) | Staged | **Expired login retries triggering firewall bans (CrowdSec) and SSO-only login screens:** Stops the app from firing repeated failed token-refresh requests when a session is revoked (which could trip server rate-limiters/CrowdSec), and hides the username/password boxes on servers configured for Single Sign-On (OIDC) only. |
 
-It works the same on a home network address, over Tailscale, or behind a reverse proxy (point the proxy at this container instead of at the server). The web version is new, so for now it is only on the `beta` tag.
+---
 
-Already run a reverse proxy and don't want another container? Every release has an `absorb-<version>-web.zip`. Unzip it and serve it at `/absorb/` on the same site as your server. In Caddy that looks like this:
+### 3. Community-Requested Enhancements - `feat/*` (`1`)
 
-```
-redir /absorb /absorb/ 308
-handle_path /absorb/* {
-    root * /srv/absorb-web
-    try_files {path} /index.html
-    file_server
-}
-```
+Quality-of-life enhancements requested on the official issue tracker, included in `Absorb Dev` and kept on isolated `feat/*` branches off `upstream/main` so bug fixes in Section 2 stay self-contained:
 
-## Translations
+| Issue | Branch & Diff | Status | Summary |
+|---|---|---|---|
+| [#441](https://github.com/pounat/absorb/issues/441) | [`feat/series-playback-speed-441`](https://github.com/TerribleTurtle/absorb/tree/feat/series-playback-speed-441) ([diff](https://github.com/pounat/absorb/compare/main...TerribleTurtle:absorb:feat/series-playback-speed-441), `+85/-5`) | Staged | **Playback speed per book series:** Books in the same series now share a playback speed, so changing the speed on any installment automatically carries over when advancing, skipping ahead, or re-reading earlier books in the series. |
 
-[![Crowdin](https://badges.crowdin.net/absorb/localized.svg)](https://crowdin.com/project/absorb)
+---
 
-Absorb is translated by the community on [Crowdin](https://crowdin.com/project/absorb). Want your language added or improved? Jump in, no coding needed.
+### 4. In Progress / Active Testing (`1`)
 
-## Requirements
+Work currently included in the `Absorb Dev` APK for daily-driver testing before publishing a standalone branch:
 
-- An [Audiobookshelf](https://www.audiobookshelf.org/) or [BookOrbit](https://bookorbit.app) server
-- Android 7.0+, iOS 16+, or Windows 10 or 11
+| Issue | Branch & Scope | Status | Summary |
+|---|---|---|---|
+| [#318](https://github.com/pounat/absorb/issues/318) | `feat/android-auto-absorbing-queue-318` (`+251/-51`, in testing) | In Progress / Testing | Shows the full in-app Absorbing queue (including unstarted books and multiple queued episodes from the same podcast) in exact queue order on the Android Auto and CarPlay Continue shelf both online and offline, updates the car list immediately when adding, reordering, or removing items, and populates the Android Auto Now Playing queue drawer with the active queue highlight when playing chapterless podcast episodes. |
 
-## Help
+---
 
-Questions, bugs and ideas are welcome on [Discord](https://discord.gg/vkEg8w7RUd) or in [issues](../../issues).
+### 5. Previously Merged Upstream (`2`)
 
-## License
-
-Copyright (C) 2026 Nathan Poulson
-
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.
+| Issue | Branch | Upstream PR | Summary |
+|---|---|---|---|
+| [#409](https://github.com/pounat/absorb/issues/409) | `fix/cancel-settings-timer-on-background` ([`3038c453`](https://github.com/pounat/absorb/commit/3038c453)) | [**PR #410**](https://github.com/pounat/absorb/pull/410) *(Merged in `v1.12.0`)* | **Background settings sync timer:** Stops the 45-second settings check timer from running while the app is in the background. |
+| [#430](https://github.com/pounat/absorb/issues/430) | `fix/cold-start-resume-430` ([`ef88e17a`](https://github.com/pounat/absorb/commit/ef88e17a)) | [**PR #438**](https://github.com/pounat/absorb/pull/438) *(Merged)* | **Resuming from a widget, headphones, or Android Auto losing progress from another device:** Starting a downloaded book outside the main app screen skipped checking the server for newer progress, so it resumed from the phone's older spot and overwrote the server. Now checks the server first (up to 2s) once the phone's last save is more than 5 minutes old; quicker re-presses still start instantly. |
